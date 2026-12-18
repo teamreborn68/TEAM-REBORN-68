@@ -1,113 +1,121 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#111827">
-<title>Suivi physique – Team Reborn 68</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820"><title>TEAM REBORN 68 — Suivi sportif</title>
 <style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f3f5f8}
-*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{background:#111827;color:white;padding:22px 18px 18px}header h1{font-size:21px;margin:0 0 5px}header p{margin:0;color:#cbd5e1;font-size:13px}
-main{max-width:760px;margin:auto;padding:14px}
-nav{display:flex;gap:8px;margin-bottom:14px}button,.btn{border:0;border-radius:12px;padding:12px 14px;font-weight:650;font-size:14px;background:#1f2937;color:white;cursor:pointer}
-nav button{flex:1;background:#e2e8f0;color:#334155}nav button.active{background:#1f2937;color:white}
-.card{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 2px 8px #0f172a08}
-h2{font-size:17px;margin:0 0 12px}.muted{color:#64748b;font-size:12px}
-label{display:block;font-size:12px;font-weight:650;color:#475569;margin:9px 0 5px}
-input,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px;font:inherit;font-size:16px;background:white;color:#172033}
-textarea{min-height:75px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
-.test{border-top:1px solid #e5e7eb;padding-top:12px;margin-top:12px}.test h3{font-size:14px;margin:0 0 8px}
-.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.scores label{font-size:11px}
-.primary{background:#0f766e}.secondary{background:#e2e8f0;color:#1e293b}.danger{background:#fee2e2;color:#991b1b}
-.athlete{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:white;color:#172033;border:1px solid #e5e7eb;margin:7px 0}
-.athlete small{display:block;color:#64748b;font-weight:400;margin-top:3px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
-.hidden{display:none!important}.status{font-size:12px;color:#0f766e;margin-top:8px}
-@media(max-width:380px){.scores{gap:4px}.scores input{padding:9px 5px;font-size:14px}}
-</style>
-</head>
+:root{--bg:#0b1118;--panel:#131e29;--panel2:#1a2936;--line:#2b3c4b;--txt:#f3f6f8;--muted:#a9b8c5;--gold:#e5b84b;--red:#e15b55;--green:#57c58a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px max(16px,env(safe-area-inset-left));background:linear-gradient(120deg,#101820,#1b2b39);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:19px}
+h1{font-size:18px;margin:0;letter-spacing:.5px}header small{color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:18px 14px 50px}.hidden{display:none!important}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px;color:var(--gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel2);padding:12px;border-radius:12px;flex:1;min-width:105px}.stat b{font-size:25px;display:block}.stat span{font-size:12px;color:var(--muted)}
+label{display:block;color:var(--muted);font-size:12px;margin:8px 0 5px}
+input,select,textarea{width:100%;background:#0d1720;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;min-width:0}
+textarea{min-height:75px;resize:vertical}
+button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--gold);color:#171717;font-weight:750;font-size:14px;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}button.danger{background:#522724;color:#fff}button:disabled{opacity:.4}
+nav{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}nav button{white-space:nowrap;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}nav button.active{background:var(--gold);color:#171717}
+table{width:100%;border-collapse:collapse;min-width:550px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{color:var(--muted)}
+.tablewrap{overflow:auto} .pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#24394a;color:#cfe4f4;font-size:11px}.pill.comp{background:#493c1d;color:#ffe29a}
+.athlete{padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--panel2);cursor:pointer}
+.athlete strong{display:block}.muted{color:var(--muted)}.small{font-size:12px}
+.notice{padding:11px;border-radius:10px;background:#302a19;border:1px solid #62512b;color:#f5dfa4;font-size:12px}
+.login{max-width:420px;margin:8vh auto}.brandline{color:var(--gold);font-weight:900;letter-spacing:1px}
+.resultgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.resultgrid input{padding:9px 5px;text-align:center}
+.bar{height:9px;background:#263744;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:14px;padding-bottom:14px}}
+@media print{body{background:#fff;color:#111}.no-print,header,nav,button{display:none!important}main{max-width:none;padding:0}.card{background:#fff;color:#111;border:1px solid #bbb;break-inside:avoid}.muted,label{color:#444}input,textarea{border:0;color:#111;padding:2px;background:#fff}.pill{border:1px solid #999;background:#fff;color:#111}}
+</style></head>
 <body>
-<header><h1>TEAM REBORN 68</h1><p>Suivi individuel des évaluations physiques</p></header>
+<header><div class="brand"><div class="logo">68</div><div><h1>TEAM REBORN 68</h1><small>Gestion sportive · Suivi des performances</small></div></div></header>
 <main>
-<nav><button id="tabList" class="active">Mes sportifs</button><button id="tabForm">Fiche individuelle</button></nav>
-<section id="listView">
- <div class="card">
-  <h2>Chaque licencié a sa propre fiche</h2>
-  <p class="muted">Les fiches sont enregistrées sur cet iPhone, dans ce navigateur. Fais régulièrement une sauvegarde.</p>
-  <button class="primary" id="addBtn" style="width:100%">＋ Créer une fiche</button>
- </div>
- <div class="card"><h2>Licenciés enregistrés</h2><div id="athleteList"></div></div>
- <div class="card">
-  <h2>Sauvegarde des données</h2>
-  <p class="muted">Le fichier de sauvegarde contient toutes les fiches. Garde-le dans l’app Fichiers ou iCloud Drive.</p>
-  <div class="actions"><button id="exportBtn" class="primary">Exporter la sauvegarde</button><button id="importBtn" class="secondary">Importer</button></div>
-  <input id="importFile" type="file" accept="application/json,.json" class="hidden">
-  <div id="backupStatus" class="status"></div>
- </div>
+<section id="login" class="login card">
+ <div class="brandline">ESPACE ENTRAÎNEURS</div><h2 style="margin-top:8px">Accès au suivi du club</h2>
+ <p class="muted small">Saisis le code entraîneur pour ouvrir les fiches et les résultats.</p>
+ <label>Code d'accès</label><input id="pin" type="password" inputmode="numeric" placeholder="Code entraîneur">
+ <p id="loginErr" class="small" style="color:#ff8982"></p><button style="width:100%" onclick="login()">Se connecter</button>
+ <p class="notice" style="margin-top:14px">Code initial : <b>68068</b>. Change-le dans les paramètres après la première connexion.</p>
 </section>
-<section id="formView" class="hidden">
- <div class="card">
-  <div class="row"><h2 style="margin:0">Fiche du sportif</h2><button id="newBtn" class="secondary">＋ Nouveau</button></div>
-  <div class="grid">
-   <div><label>Nom</label><input id="nom" placeholder="Nom"></div>
-   <div><label>Prénom</label><input id="prenom" placeholder="Prénom"></div>
-   <div><label>Poids (kg)</label><input id="poids" type="number" step="0.1" placeholder="Ex. 70"></div>
-   <div><label>Date de l’évaluation</label><input id="date" type="date"></div>
+<section id="app" class="hidden">
+ <nav class="no-print">
+  <button class="active" data-tab="dashboard" onclick="tab('dashboard',this)">Tableau de bord</button>
+  <button data-tab="athletes" onclick="tab('athletes',this)">Combattants</button>
+  <button data-tab="profile" onclick="tab('profile',this)">Fiche individuelle</button>
+  <button data-tab="settings" onclick="tab('settings',this)">Paramètres / sauvegarde</button>
+ </nav>
+ <section id="dashboard" class="pane">
+  <div class="row between"><div><h2>Tableau de bord</h2><div class="muted small">Vue générale du club</div></div><button onclick="newAthlete()">+ Ajouter</button></div>
+  <div class="row" style="margin:14px 0">
+   <div class="stat"><b id="total">0</b><span>Licenciés</span></div><div class="stat"><b id="compCount">0</b><span>Compétiteurs</span></div><div class="stat"><b id="testCount">0</b><span>Résultats saisis</span></div>
   </div>
- </div>
- <div class="card">
-  <h2>Résultats – 4 évaluations</h2>
-  <p class="muted">Saisis les résultats de ce sportif. Les intitulés peuvent être adaptés.</p>
-  <div id="tests"></div>
- </div>
- <div class="card">
-  <h2>Observations du coach</h2><textarea id="notes" placeholder="Progression, points forts, axes de travail…"></textarea>
-  <div class="actions" style="margin-top:12px"><button id="saveBtn" class="primary">Enregistrer la fiche</button><button id="deleteBtn" class="danger">Supprimer</button></div>
-  <div id="saveStatus" class="status"></div>
- </div>
+  <div class="card"><h3>Répartition du groupe</h3><div id="groupStats" class="muted small">Aucun licencié enregistré.</div></div>
+  <div class="card"><h3>Accès rapide</h3><div class="row"><button class="secondary" onclick="tab('athletes')">Voir les combattants</button><button class="secondary" onclick="newAthlete()">Créer une fiche</button></div></div>
+ </section>
+ <section id="athletes" class="pane hidden">
+  <div class="row between"><h2>Combattants du club</h2><button onclick="newAthlete()">+ Ajouter</button></div>
+  <div class="grid"><div><label>Rechercher</label><input id="search" placeholder="Nom ou prénom" oninput="renderAthletes()"></div><div><label>Groupe</label><select id="filter" onchange="renderAthletes()"><option value="all">Tous</option><option value="Loisir">Loisirs</option><option value="Compétiteur">Compétiteurs</option></select></div></div>
+  <p class="muted small">Maximum conseillé : 50 fiches dans cette version.</p><div id="athleteList"></div>
+ </section>
+ <section id="profile" class="pane hidden">
+  <div class="row between no-print"><h2 id="profileTitle">Nouvelle fiche</h2><button class="secondary" onclick="tab('athletes')">← Retour</button></div>
+  <div class="card">
+   <div class="row between"><h3>Identité du combattant</h3><span id="profileTag" class="pill">Fiche individuelle</span></div>
+   <div class="grid">
+    <div><label>Prénom</label><input id="first"></div><div><label>Nom</label><input id="last"></div>
+    <div><label>Poids (kg)</label><input id="weight" type="number" step=".1"></div><div><label>Groupe</label><select id="group"><option>Loisir</option><option>Compétiteur</option></select></div>
+    <div><label>Catégorie / âge</label><input id="category" placeholder="Ex. Senior -75 kg"></div><div><label>Statut</label><select id="status"><option>Actif</option><option>En pause</option></select></div>
+   </div>
+   <label>Notes générales</label><textarea id="notes" placeholder="Objectifs, points de vigilance, observations du coach..."></textarea>
+   <div class="row no-print" style="margin-top:12px"><button onclick="saveProfile()">Enregistrer la fiche</button><button class="secondary" onclick="printProfile()">Imprimer / PDF</button><button class="danger" onclick="deleteProfile()">Supprimer</button></div>
+  </div>
+  <div class="card"><h3>Évaluations physiques</h3><p class="muted small">Saisis les résultats pour chaque session. Précise l'unité dans le nom du test si nécessaire.</p><div id="testsForm"></div></div>
+  <div class="card"><h3>Progression individuelle</h3><div id="progress"></div></div>
+ </section>
+ <section id="settings" class="pane hidden">
+  <h2>Paramètres et sauvegarde</h2>
+  <div class="card"><h3>Tests du protocole</h3><p class="muted small">Tu peux modifier les intitulés selon les tests réellement utilisés au club.</p><div id="testSettings"></div><button onclick="saveTestNames()">Enregistrer les noms des tests</button></div>
+  <div class="card"><h3>Code entraîneur</h3><label>Nouveau code (4 à 12 caractères)</label><input id="newPin" type="password"><button onclick="changePin()">Modifier le code</button></div>
+  <div class="card"><h3>Sauvegarde des données</h3><p class="muted small">Exporte régulièrement le fichier JSON et conserve-le dans Fichiers ou iCloud Drive. L'import remplace les données présentes sur cet appareil.</p><div class="row"><button onclick="backup()">Exporter la sauvegarde</button><label class="btn secondary" style="display:inline-block">Importer JSON<input id="restore" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)"></label></div></div>
+  <div class="notice">Confidentialité : le code de cette version est une barrière locale, pas une authentification sécurisée. Les données sont stockées dans le navigateur de cet appareil. Pour garantir un accès réservé aux entraîneurs sur plusieurs appareils, il faudra un serveur avec comptes sécurisés.</div>
+  <div class="row no-print" style="margin-top:15px"><button class="secondary" onclick="lock()">Verrouiller la session</button></div>
+ </section>
 </section>
-</main>
+</main><footer>TEAM REBORN 68 · Outil interne de suivi sportif</footer>
 <script>
-const TESTS=["Test Yo-Yo","Test australien (suicide)","Test endurance","Test saut en hauteur","Test vivacité"];
-const KEY="teamReborn68EvaluationsV1";
-let athletes=[], currentId=null;
-const $=id=>document.getElementById(id);
-function load(){try{athletes=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){athletes=[]}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(athletes))}
-function blank(){return {id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),nom:"",prenom:"",poids:"",date:"",notes:"",tests:TESTS.map(name=>({name,values:["","","",""]}))}}
-function show(which){$("listView").classList.toggle("hidden",which!=="list");$("formView").classList.toggle("hidden",which!=="form");$("tabList").classList.toggle("active",which==="list");$("tabForm").classList.toggle("active",which==="form")}
-function renderList(){
- const host=$("athleteList");host.innerHTML="";
- if(!athletes.length){host.innerHTML='<p class="muted">Aucune fiche pour le moment. Appuie sur « Créer une fiche ».</p>';return}
- athletes.forEach(a=>{let b=document.createElement("button");b.className="athlete";b.innerHTML=`<span style="font-size:22px">👤</span><span>${esc((a.prenom+" "+a.nom).trim()||"Sportif sans nom")}<small>${a.poids?esc(a.poids)+" kg · ":""}${a.tests.reduce((n,t)=>n+t.values.filter(Boolean).length,0)} résultats renseignés</small></span><span style="margin-left:auto">›</span>`;b.onclick=()=>openAthlete(a.id);host.appendChild(b)})
-}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderTests(a){
- $("tests").innerHTML="";
- a.tests.forEach((t,i)=>{
-  let wrap=document.createElement("div");wrap.className="test";
-  let title=document.createElement("input");title.value=t.name;title.setAttribute("aria-label","Nom du test "+(i+1));title.oninput=()=>a.tests[i].name=title.value;
-  let h=document.createElement("h3");h.textContent="Test "+(i+1);
-  let scores=document.createElement("div");scores.className="scores";
-  t.values.forEach((v,j)=>{let box=document.createElement("div");let lab=document.createElement("label");lab.textContent="Éval. "+(j+1);let inp=document.createElement("input");inp.value=v;inp.placeholder="Résultat";inp.oninput=()=>a.tests[i].values[j]=inp.value;box.append(lab,inp);scores.append(box)});
-  wrap.append(h,title,scores);$("tests").append(wrap)
- })
-}
-function openAthlete(id){let a=athletes.find(x=>x.id===id);if(!a)return;currentId=id;fill(a);show("form")}
-function fill(a){$("nom").value=a.nom;$("prenom").value=a.prenom;$("poids").value=a.poids;$("date").value=a.date;$("notes").value=a.notes;renderTests(a);$("saveStatus").textContent=""}
-function collect(){let a=athletes.find(x=>x.id===currentId);if(!a){a=blank();athletes.push(a);currentId=a.id}a.nom=$("nom").value.trim();a.prenom=$("prenom").value.trim();a.poids=$("poids").value;a.date=$("date").value;a.notes=$("notes").value;persist();renderList();$("saveStatus").textContent="Fiche enregistrée sur cet iPhone."}
-function newAthlete(){let a=blank();athletes.push(a);currentId=a.id;persist();fill(a);show("form")}
-$("tabList").onclick=()=>{renderList();show("list")};$("tabForm").onclick=()=>{if(!currentId)newAthlete();else show("form")};
-$("addBtn").onclick=newAthlete;$("newBtn").onclick=newAthlete;$("saveBtn").onclick=collect;
-$("deleteBtn").onclick=()=>{if(!currentId)return;if(confirm("Supprimer définitivement cette fiche ?")){athletes=athletes.filter(a=>a.id!==currentId);currentId=null;persist();renderList();show("list")}};
-$("exportBtn").onclick=()=>{collectIfEditing();let blob=new Blob([JSON.stringify({app:"Team Reborn 68",version:1,athletes},null,2)],{type:"application/json"});let url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download="sauvegarde-team-reborn-68.json";a.click();URL.revokeObjectURL(url);$("backupStatus").textContent="Sauvegarde exportée. Enregistre le fichier dans Fichiers ou iCloud Drive."};
-function collectIfEditing(){if(!$("formView").classList.contains("hidden")){let a=athletes.find(x=>x.id===currentId);if(a){a.nom=$("nom").value.trim();a.prenom=$("prenom").value.trim();a.poids=$("poids").value;a.date=$("date").value;a.notes=$("notes").value;persist()}}}
-$("importBtn").onclick=()=>$("importFile").click();
-$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let incoming=Array.isArray(data)?data:data.athletes;if(!Array.isArray(incoming))throw Error();if(confirm("Importer "+incoming.length+" fiche(s) ? Les fiches importées seront ajoutées aux fiches existantes.")){incoming.forEach(a=>{if(!a.id||athletes.some(x=>x.id===a.id))a.id=(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()));athletes.push(a)});persist();renderList();$("backupStatus").textContent="Importation terminée."}}catch(err){$("backupStatus").textContent="Fichier de sauvegarde non reconnu."}e.target.value=""};
-load();renderList();$("date").value=new Date().toISOString().slice(0,10);
-</script>
-</body></html>
+const KEY='tr68_v2_data', PINKEY='tr68_v2_pin';
+const defaultTests=['Test Yo-Yo (distance / niveau)','Test australien (temps)','Test endurance (durée / distance)','Saut en hauteur (cm)','Vivacité (temps)'];
+let db=load(), pin=localStorage.getItem(PINKEY)||'68068', current=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{athletes:[],tests:defaultTests}}catch(e){return {athletes:[],tests:defaultTests}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderDashboard()}
+function login(){if(document.getElementById('pin').value===pin){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');renderDashboard();}else document.getElementById('loginErr').textContent='Code incorrect.'}
+document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+function lock(){document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('pin').value='';}
+function tab(id,btn){document.querySelectorAll('.pane').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='athletes')renderAthletes();if(id==='settings')renderSettings()}
+function newAthlete(){if(db.athletes.length>=50){alert('La limite de 50 fiches est atteinte.');return}current=null;fillProfile({first:'',last:'',weight:'',group:'Loisir',category:'',status:'Actif',notes:'',scores:db.tests.map(()=>['','','',''])});tab('profile')}
+function fillProfile(a){document.getElementById('profileTitle').textContent=(a.first||a.last)?`${a.first} ${a.last}`:'Nouvelle fiche';['first','last','weight','group','category','status','notes'].forEach(k=>document.getElementById(k).value=a[k]??'');renderTestForm(a.scores||[]);renderProgress(a.scores||[])}
+function profileData(){return {first:first.value.trim(),last:last.value.trim(),weight:weight.value,group:group.value,category:category.value,status:status.value,notes:notes.value,scores:readScores()}}
+function readScores(){return db.tests.map((_,i)=>[0,1,2,3].map(j=>document.getElementById(`s${i}_${j}`)?.value||''))}
+function saveProfile(){let a=profileData();if(!a.first&&!a.last){alert('Renseigne au moins un nom ou un prénom.');return}if(current===null){a.id=Date.now().toString();db.athletes.push(a);current=a.id}else{let i=db.athletes.findIndex(x=>x.id===current);if(i>=0)db.athletes[i]={...db.athletes[i],...a}}persist();document.getElementById('profileTitle').textContent=`${a.first} ${a.last}`;alert('Fiche enregistrée.')}
+function renderTestForm(scores){let h='';db.tests.forEach((t,i)=>{h+=`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(t)}</b><div class="resultgrid" style="margin-top:8px">${[0,1,2,3].map(j=>`<div><label>Éval. ${j+1}</label><input id="s${i}_${j}" value="${esc(scores[i]?.[j]||'')}" placeholder="Résultat"></div>`).join('')}</div></div>`});document.getElementById('testsForm').innerHTML=h}
+function renderProgress(scores){let h='';db.tests.forEach((t,i)=>{let vals=scores[i]||[],n=vals.filter(Boolean).length;h+=`<div style="margin:12px 0"><b>${esc(t)}</b><div class="muted small">Évaluations : ${vals.map((v,j)=>`E${j+1}: ${v||'—'}`).join(' · ')}</div><div class="bar" style="margin-top:6px"><i style="width:${n*25}%"></i></div></div>`});document.getElementById('progress').innerHTML=h}
+function renderDashboard(){let a=db.athletes;document.getElementById('total').textContent=a.length;document.getElementById('compCount').textContent=a.filter(x=>x.group==='Compétiteur').length;document.getElementById('testCount').textContent=a.reduce((n,x)=>n+(x.scores||[]).flat().filter(Boolean).length,0);document.getElementById('groupStats').textContent=a.length?`${a.filter(x=>x.group==='Loisir').length} loisirs · ${a.filter(x=>x.group==='Compétiteur').length} compétiteurs`:'Aucun licencié enregistré.'}
+function renderAthletes(){let q=(document.getElementById('search').value||'').toLowerCase(),f=document.getElementById('filter').value;let a=db.athletes.filter(x=>(`${x.first} ${x.last}`.toLowerCase().includes(q))&&(f==='all'||x.group===f));document.getElementById('athleteList').innerHTML=a.length?a.map(x=>`<div class="athlete" onclick="openAthlete('${x.id}')"><div class="row between"><strong>${esc(x.first)} ${esc(x.last)}</strong><span class="pill ${x.group==='Compétiteur'?'comp':''}">${esc(x.group)}</span></div><span class="muted small">${esc(x.category||'Catégorie non renseignée')} · ${esc(x.weight||'—')} kg · ${esc(x.status)}</span></div>`).join(''):'<p class="muted">Aucun combattant trouvé.</p>'}
+function openAthlete(id){let a=db.athletes.find(x=>x.id===id);if(!a)return;current=id;fillProfile(a);tab('profile')}
+function deleteProfile(){if(current===null)return;if(confirm('Supprimer définitivement cette fiche de cet appareil ?')){db.athletes=db.athletes.filter(x=>x.id!==current);current=null;persist();tab('athletes')}}
+function renderSettings(){document.getElementById('testSettings').innerHTML=db.tests.map((t,i)=>`<label>Test ${i+1}</label><input id="test${i}" value="${esc(t)}">`).join('')}
+function saveTestNames(){db.tests=db.tests.map((_,i)=>document.getElementById('test'+i).value.trim()||`Test ${i+1}`);db.athletes.forEach(a=>{while(a.scores.length<db.tests.length)a.scores.push(['','','',''])});persist();alert('Noms des tests enregistrés.')}
+function changePin(){let p=document.getElementById('newPin').value;if(p.length<4||p.length>12){alert('Le code doit contenir entre 4 et 12 caractères.');return}pin=p;localStorage.setItem(PINKEY,p);document.getElementById('newPin').value='';alert('Code modifié sur cet appareil.')}
+function backup(){let blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),db,pin},null,2)],{type:'application/json'});download(blob,'team-reborn-68-sauvegarde.json')}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.db||!Array.isArray(x.db.athletes)||!Array.isArray(x.db.tests))throw Error();if(!confirm('Remplacer les données actuelles par cette sauvegarde ?'))return;db=x.db;if(x.pin){pin=x.pin;localStorage.setItem(PINKEY,pin)}persist();alert('Sauvegarde restaurée.')}catch(err){alert('Fichier de sauvegarde invalide.')}};r.readAsText(f);e.target.value=''}
+function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function printProfile(){window.print()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderDashboard();
+</script></body></html>
